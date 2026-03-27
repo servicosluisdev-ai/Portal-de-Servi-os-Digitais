@@ -3,58 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cartão Digital - Luís Dev Agency</title>
+    <title>Luís Dev - Digital Solutions Hub</title>
+    
     <style>
-        :root { --gold: #ffcc00; --whatsapp: #25D366; --dark: #0a0a0a; }
-        body { font-family: 'Poppins', sans-serif; background: #000; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; color: white; }
+        /* 1. BASE E CORES (BLINDADO - NÃO PRECISA DE INTERNET) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #0b1120; color: white; font-family: system-ui, -apple-system, sans-serif; overflow-x: hidden; }
         
-        .cartao { width: 90%; max-width: 350px; background: #111; border-radius: 25px; padding: 30px; border: 1px solid #222; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.8); position: relative; overflow: hidden; }
-        .cartao::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--gold); }
+        /* 2. HEADER E PESQUISA */
+        header { position: sticky; top: 0; z-index: 50; background: rgba(17, 24, 39, 0.95); backdrop-filter: blur(10px); padding: 12px 16px; border-bottom: 1px solid #1f2937; display: flex; flex-direction: column; gap: 12px; }
+        .nav-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 20px; font-weight: 900; color: #3b82f6; }
+        .logo span { color: white; }
         
-        .perfil { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--gold); margin-bottom: 15px; background: #222; display: inline-flex; align-items: center; justify-content: center; font-size: 40px; }
+        .search-container { position: relative; width: 100%; }
+        .search-bar { width: 100%; background: #1f2937; border: 1px solid #374151; color: white; padding: 10px 12px 10px 40px; border-radius: 12px; font-size: 14px; outline: none; }
+        .search-bar:focus { border-color: #3b82f6; }
+        .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: 0.5; }
+
+        /* 3. HERO (BANNER PRINCIPAL) */
+        .hero { padding: 20px 16px; text-align: left; }
+        .hero-banner { width: 100%; height: 180px; background: linear-gradient(45deg, #1e3a8a, #3b82f6); border-radius: 20px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .hero-banner h2 { font-size: 22px; font-weight: 800; line-height: 1.2; z-index: 2; }
+        .hero-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,17,32,0.8), transparent); }
+
+        /* 4. GRELHA DE APPS (2 COLUNAS NO NOTE 8) */
+        main { padding: 16px; }
+        .section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #9ca3af; }
         
-        h1 { font-size: 22px; margin: 5px 0; letter-spacing: 1px; }
-        p { font-size: 13px; color: #aaa; margin-bottom: 25px; }
+        .app-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); /* FORÇA 2 COLUNAS NO TELEMÓVEL */
+            gap: 12px; 
+        }
+
+        .app-card { background: #111827; padding: 12px; border-radius: 20px; border: 1px solid #1f2937; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .app-icon { width: 70px; height: 70px; background: rgba(59, 130, 246, 0.1); border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 40px; margin-bottom: 10px; }
         
-        .links-container { display: flex; flex-direction: column; gap: 12px; }
-        .link-btn { display: flex; align-items: center; justify-content: center; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 14px; transition: 0.3s; }
+        .app-info h4 { font-size: 13px; font-weight: 700; color: #f9fafb; margin-bottom: 2px; height: 32px; overflow: hidden; }
+        .app-info p { display: none; } /* Escondido para manter a grelha limpa */
         
-        .btn-wa { background: var(--whatsapp); color: white; }
-        .btn-site { background: #333; color: white; border: 1px solid #444; }
-        .btn-rifa { background: var(--gold); color: black; }
+        .app-price { font-size: 12px; font-weight: 800; color: #3b82f6; margin-bottom: 8px; }
+        .btn-detalhes { background: #2563eb; color: white; width: 100%; padding: 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+
+        /* Cores de ícone específicas */
+        .cardapio .app-icon { background: rgba(249, 115, 22, 0.1); }
+        .links .app-icon { background: rgba(34, 197, 94, 0.1); }
+
+        /* 5. MODAL DE LOGIN E DETALHES */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: #111827; width: 100%; max-width: 350px; padding: 24px; border-radius: 24px; border: 1px solid #3b82f6; text-align: center; }
         
-        .servicos-tag { font-size: 10px; background: #222; padding: 4px 10px; border-radius: 20px; color: var(--gold); margin-bottom: 20px; display: inline-block; border: 1px solid #333; }
-        
-        .footer-codes { margin-top: 30px; font-size: 10px; color: #444; border-top: 1px solid #222; padding-top: 15px; }
+        /* RESPONSIVIDADE PARA PC */
+        @media (min-width: 1024px) {
+            header { flex-direction: row; padding: 15px 10%; }
+            .app-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+            .hero-banner { height: 350px; }
+        }
     </style>
 </head>
 <body>
 
-<div class="cartao">
-    <div class="perfil">👨‍💻</div>
-    <h1>LUÍS DEV</h1>
-    <div class="servicos-tag">SOLUÇÕES DIGITAIS 🇲🇿</div>
-    <p>Especialista em Cardápios, Rifas e Marketing para Negócios em Moçambique.</p>
-    
-    <div class="links-container">
-        <a href="https://wa.me/258872343542?text=Olá%20Luís,%20vi%20seu%20cartão%20e%20quero%20um%20orçamento." class="link-btn btn-wa">
-            💬 CHAMAR NO WHATSAPP
-        </a>
+    <header>
+        <div class="nav-top">
+            <h1 class="logo">LUÍS<span>DEV</span></h1>
+            <button onclick="openLogin()" style="background:none; color:#3b82f6; font-weight:bold;">Entrar</button>
+        </div>
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" onkeyup="searchApps()" placeholder="Procurar apps e ferramentas..." class="search-bar">
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-banner">
+            <h2>Sistemas Profissionais<br>Feitos no Note 8</h2>
+        </div>
+    </section>
+
+    <main>
+        <h3 class="section-title">Soluções em Destaque</h3>
         
-        <a href="https://luisdev.github.io/agency" class="link-btn btn-site">
-            🌐 VER MEU PORTFÓLIO
-        </a>
-        
-        <a href="https://luisdev.github.io/rifa" class="link-btn btn-rifa">
-            🎟️ MINHA RIFA ATIVA
-        </a>
+        <div id="appGrid" class="app-grid">
+            
+            <div class="app-card" data-tags="rifas sorteio">
+                <div class="app-icon">🎟️</div>
+                <div class="app-info"><h4>Rifas Pro 3.0</h4></div>
+                <div class="app-price">500 MT</div>
+                <button class="btn-detalhes" onclick="alert('Sistema de Rifas: Ativação via M-Pesa')">Detalhes</button>
+            </div>
+
+            <div class="app-card cardapio" data-tags="comida menu cardapio">
+                <div class="app-icon">🍔</div>
+                <div class="app-info"><h4>Cardápio Digital</h4></div>
+                <div class="app-price">750 MT</div>
+                <button class="btn-detalhes" onclick="alert('Cardápio: Link via WhatsApp')">Detalhes</button>
+            </div>
+
+            <div class="app-card links" data-tags="link generator">
+                <div class="app-icon">🔗</div>
+                <div class="app-info"><h4>Link Master</h4></div>
+                <div class="app-price">Grátis</div>
+                <button class="btn-detalhes" onclick="alert('Link Generator: Grátis')">Abrir</button>
+            </div>
+
+            <div class="app-card" data-tags="bot whatsapp">
+                <div class="app-icon">🤖</div>
+                <div class="app-info"><h4>Bot WhatsApp</h4></div>
+                <div class="app-price">1500 MT</div>
+                <button class="btn-detalhes" onclick="alert('Bot: Automação Termux')">Detalhes</button>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom:15px;">Área de Cliente</h2>
+            <input type="text" placeholder="ID de Cliente" style="width:100%; padding:12px; margin-bottom:10px; border-radius:10px; border:none; background:#1f2937; color:white;">
+            <button class="btn-detalhes" style="padding:15px;" onclick="closeLogin()">Entrar</button>
+            <p onclick="closeLogin()" style="margin-top:15px; font-size:12px; opacity:0.5;">Fechar</p>
+        </div>
     </div>
 
-    <div class="footer-codes">
-        Agente e-Mola: 535906 | Agente M-Pesa: 407217<br>
-        Marracuene, Maputo
-    </div>
-</div>
+    <script>
+        // LÓGICA DE PESQUISA
+        function searchApps() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('app-card');
+            
+            for (let card of cards) {
+                let title = card.querySelector('h4').innerText.toLowerCase();
+                let tags = card.getAttribute('data-tags').toLowerCase();
+                if (title.includes(input) || tags.includes(input)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            }
+        }
 
+        // LOGIN
+        function openLogin() { document.getElementById('loginModal').style.display = 'flex'; }
+        function closeLogin() { document.getElementById('loginModal').style.display = 'none'; }
+    </script>
 </body>
 </html>
